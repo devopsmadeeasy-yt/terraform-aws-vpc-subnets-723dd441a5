@@ -1,0 +1,20 @@
+This is a native-resource, IPv4-only three-AZ VPC lesson. It is not a module.
+Terraform 1.11.x and AWS provider 6.0.0. Use a disposable dev folder.
+The AZ names and CIDRs are illustrative; confirm available standard AZs in your
+account and choose nonoverlapping CIDRs before any real deployment.
+The default route table still provides the VPC local route. Public/private
+subnet classification follows routing, not a Name tag. Public EC2 internet
+reachability also requires a public IP and permitted security controls.
+The configuration creates no workload or security group. The test checks
+planned resource counts, AZ/CIDR values, DNS settings and EIP domains; it does
+not prove live routes, traffic or AWS acceptance. Only mock testing is intended.
+Three zonal public NAT gateways and three public IPv4 addresses are billable
+if deployed; data processing and transfer may also be charged. No apply here.
+Delete the disposable test directory when finished.
+References:
+https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html
+https://docs.aws.amazon.com/vpc/latest/userguide/vpc-example-private-subnets-nat.html
+https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html
+https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-scenarios.html
+https://registry.terraform.io/providers/hashicorp/aws/6.0.0/docs
+https://developer.hashicorp.com/terraform/language/tests/mocking

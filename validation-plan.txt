@@ -1,0 +1,1 @@
+Terraform 1.11.x and AWS provider 6.0.0; isolated init -backend=false, validate and mock plan test only. Confirm planned counts, subnet CIDRs and AZs; remove disposable directory.
